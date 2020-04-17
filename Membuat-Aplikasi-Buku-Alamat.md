@@ -25,6 +25,7 @@ Untuk poject kali ini kita akan menggunakan Material Desain sebagai framework UI
 Material desain dapat diakses melalui http://material.angular.io. Untuk mengintegrasikan MD kedalam project Angular tulis perintah berikut ini:
 sebelum menuliskan perintah tersebut tekan perintah ctrl c pada cmd kemudian 
 ng add @angular/material
+![4](https://user-images.githubusercontent.com/62321290/79610566-f8b98380-8122-11ea-85a0-d3b23b3f2f1a.PNG)
 
 
 

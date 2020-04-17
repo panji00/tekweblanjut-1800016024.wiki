@@ -10,5 +10,14 @@ ng new buku-alamat
 Perintah tersebut akan menghasilkan output Would you like to add Angular routing? (y/N). Ketik y untuk membuat Angular Routing yang berfungsi untuk mengatur navigasi halaman.
 
 Selanjutnya akan muncul pertanyaan Which stylesheet format would you like to use?. Pilihlah CSS untuk membuat pengaturan style desain menggunakan CSS.
+![1](https://user-images.githubusercontent.com/62321290/79609638-47feb480-8121-11ea-9424-bed397c0d565.PNG).
+Lalu masuk kefolder project yang sudah kita buat dengan perintah 
+cd buku-alamat 
+kemudian menjalankan project tersebut dengan perintah 
+ng serve
+
+
+
+
 
 

@@ -31,32 +31,6 @@ Sekarang kita akan memasang beberapa komponen UI kedalam aplikasi dengan langkah
 
 Memasukkan modul komponen Material Desain kedalam modul app.module.ts
 Buka file app.module.ts dan import modul maerial desain seperti pada kode program berikut:
-import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
-import { AppRoutingModule } from './app-routing.module';
-import { AppComponent } from './app.component';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import {MatToolbarModule} from '@angular/material/toolbar';
-@NgModule({
-  declarations: [
-    AppComponent
-  ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    BrowserAnimationsModule,
-    MatToolbarModule 
-  ],
-  providers: [],
-  bootstrap: [AppComponent]
-})
-export class AppModule { }
-Kemudian memasukkan komponen desain pada app.component.html
-Modul Toolbar sudah dimasukkan pada tahap pertama. Selanjutnya adalah memasukkan komponen MD kedalam file app.component.html. Hapus semua yang ada pada file tersebut dan ganti dengan komponen toolbar dibawah ini:
-
-<mat-toolbar color="primary">
-  Aplikasi Buku Alamat
-</mat-toolbar>
 
 
 

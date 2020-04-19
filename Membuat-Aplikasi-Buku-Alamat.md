@@ -26,6 +26,37 @@ Material desain dapat diakses melalui http://material.angular.io. Untuk menginte
 sebelum menuliskan perintah tersebut tekan perintah ctrl c pada cmd kemudian 
 ng add @angular/material
 ![4](https://user-images.githubusercontent.com/62321290/79610566-f8b98380-8122-11ea-85a0-d3b23b3f2f1a.PNG)
+Menerapkan Template dalam Aplikasi
+Sekarang kita akan memasang beberapa komponen UI kedalam aplikasi dengan langkah berikut ini:
+
+Memasukkan modul komponen Material Desain kedalam modul app.module.ts
+Buka file app.module.ts dan import modul maerial desain seperti pada kode program berikut:
+import { BrowserModule } from '@angular/platform-browser';
+import { NgModule } from '@angular/core';
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import {MatToolbarModule} from '@angular/material/toolbar';
+@NgModule({
+  declarations: [
+    AppComponent
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    BrowserAnimationsModule,
+    MatToolbarModule 
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+Kemudian memasukkan komponen desain pada app.component.html
+Modul Toolbar sudah dimasukkan pada tahap pertama. Selanjutnya adalah memasukkan komponen MD kedalam file app.component.html. Hapus semua yang ada pada file tersebut dan ganti dengan komponen toolbar dibawah ini:
+
+<mat-toolbar color="primary">
+  Aplikasi Buku Alamat
+</mat-toolbar>
 
 
 

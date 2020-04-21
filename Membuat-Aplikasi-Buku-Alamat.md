@@ -41,4 +41,11 @@ Modul Toolbar sudah dimasukkan pada tahap pertama. Selanjutnya adalah memasukkan
 
 </mat-toolbar>
 
+4. Membuat Toolbar
+Modul komponen toolbar sudah dimasukkan pada tahap sebelum ini. Sekarang kita akan tambahkan tombol Buat Alamat yang diletakkan pada sisi kanan Toolbar. Untuk membuatnya ikuti langkah berikut:
+
+Tambahkan CSS pada file app.component.css dengan kode berikut ini:
+.spacer {
+	 flex-grow: 1;
+}
 

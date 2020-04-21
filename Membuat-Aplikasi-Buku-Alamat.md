@@ -46,6 +46,8 @@ Modul komponen toolbar sudah dimasukkan pada tahap sebelum ini. Sekarang kita ak
 
 Tambahkan CSS pada file app.component.css dengan kode berikut ini:
 .spacer {
-	 flex-grow: 1;
+	 
+flex-grow: 1;
+
 }
 

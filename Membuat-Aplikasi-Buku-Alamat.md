@@ -51,6 +51,7 @@ lalu Tambahkan modul komponen Button pada app.module.ts
 ![9](https://user-images.githubusercontent.com/62321290/79882269-85628b00-841c-11ea-801d-2d04159ba57a.PNG)
 Tambahkan button pada app.component.html didalam Toolbar
 ![10](https://user-images.githubusercontent.com/62321290/79882398-bd69ce00-841c-11ea-8232-35829f0cdfde.PNG)
+
 5. Membuat Card Daftar Alamat
 Card daftar alamat digunakan untuk menampilkan data alamat. Komponen yang dugunakan adalah Card, List, Icon, dan Button.
 Memasukkan komponen Card, List, dan Icon kedalam app.module.ts

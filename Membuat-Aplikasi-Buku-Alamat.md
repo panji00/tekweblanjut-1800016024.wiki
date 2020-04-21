@@ -56,6 +56,17 @@ Tambahkan button pada app.component.html didalam Toolbar
 Card daftar alamat digunakan untuk menampilkan data alamat. Komponen yang dugunakan adalah Card, List, Icon, dan Button.
 Memasukkan komponen Card, List, dan Icon kedalam app.module.ts
 ![11](https://user-images.githubusercontent.com/62321290/79882610-15a0d000-841d-11ea-8d95-a1e5a43d8885.PNG)
+mendesain card pada app.component.html. Gambar pada matListAvatar mengarah pada folder src/assets. Oleh sebab itu Anda perlu menambahkan gambar dengan nama avatar.png agar gambar tersebut muncul sebagai avatar pada list yang dibuat.
+![12](https://user-images.githubusercontent.com/62321290/79882834-61537980-841d-11ea-9ad6-93b2c132decc.PNG)
+Menambahkan CSS pada app.component.css. CSS .container akan membuat tampilan card memiliki batas 100px di kanan dan kiri serta batas 50px di atas dan bawah.
+
+.container{
+
+padding: 50px 100px 50px 100px;
+
+}
+
+
 
 
 

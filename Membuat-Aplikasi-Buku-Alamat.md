@@ -35,6 +35,8 @@ Buka file app.module.ts dan import modul maerial desain seperti pada kode progra
 kemudian memasukkan komponen desain pada app.component.html
 Modul Toolbar sudah dimasukkan pada tahap pertama. Selanjutnya adalah memasukkan komponen MD kedalam file app.component.html. Hapus semua yang ada pada file tersebut dan ganti dengan komponen toolbar dibawah ini:
 
+![8](https://user-images.githubusercontent.com/62321290/79882127-53e9bf80-841c-11ea-9c69-528e46b1aa67.PNG)
+
 4. Membuat Toolbar
 Modul komponen toolbar sudah dimasukkan pada tahap sebelum ini. Sekarang kita akan tambahkan tombol Buat Alamat yang diletakkan pada sisi kanan Toolbar. Untuk membuatnya ikuti langkah berikut:
 
@@ -45,4 +47,16 @@ Tambahkan CSS pada file app.component.css dengan kode berikut ini:
 flex-grow: 1;
 
 }
+lalu Tambahkan modul komponen Button pada app.module.ts
+![9](https://user-images.githubusercontent.com/62321290/79882269-85628b00-841c-11ea-801d-2d04159ba57a.PNG)
+Tambahkan button pada app.component.html didalam Toolbar
+![10](https://user-images.githubusercontent.com/62321290/79882398-bd69ce00-841c-11ea-8232-35829f0cdfde.PNG)
+5. Membuat Card Daftar Alamat
+Card daftar alamat digunakan untuk menampilkan data alamat. Komponen yang dugunakan adalah Card, List, Icon, dan Button.
+Memasukkan komponen Card, List, dan Icon kedalam app.module.ts
+![11](https://user-images.githubusercontent.com/62321290/79882610-15a0d000-841d-11ea-8d95-a1e5a43d8885.PNG)
+
+
+
+
 

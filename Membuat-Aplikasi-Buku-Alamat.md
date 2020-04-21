@@ -37,7 +37,12 @@ Modul Toolbar sudah dimasukkan pada tahap pertama. Selanjutnya adalah memasukkan
 
 ![8](https://user-images.githubusercontent.com/62321290/79882127-53e9bf80-841c-11ea-9c69-528e46b1aa67.PNG)
 
-4. Membuat Toolbar
+4. Membuat Desain UI
+
+Desain User Interface (UI) yang akan kita buat adalah seperti pada gambar berikut:
+![5](https://user-images.githubusercontent.com/62321290/79883340-fa829000-841d-11ea-8aa2-fc4bc8637e97.png)
+
+lalu membuat Toolbar 
 Modul komponen toolbar sudah dimasukkan pada tahap sebelum ini. Sekarang kita akan tambahkan tombol Buat Alamat yang diletakkan pada sisi kanan Toolbar. Untuk membuatnya ikuti langkah berikut:
 
 Tambahkan CSS pada file app.component.css dengan kode berikut ini:
@@ -47,6 +52,7 @@ Tambahkan CSS pada file app.component.css dengan kode berikut ini:
 flex-grow: 1;
 
 }
+
 lalu Tambahkan modul komponen Button pada app.module.ts
 ![9](https://user-images.githubusercontent.com/62321290/79882269-85628b00-841c-11ea-801d-2d04159ba57a.PNG)
 Tambahkan button pada app.component.html didalam Toolbar

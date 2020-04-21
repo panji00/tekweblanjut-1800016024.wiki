@@ -31,5 +31,14 @@ Sekarang kita akan memasang beberapa komponen UI kedalam aplikasi dengan langkah
 
 Memasukkan modul komponen Material Desain kedalam modul app.module.ts
 Buka file app.module.ts dan import modul maerial desain seperti pada kode program berikut:
+![7](https://user-images.githubusercontent.com/62321290/79881327-3d8f3400-841b-11ea-889d-ca3f0c60bf13.PNG)
+kemudian memasukkan komponen desain pada app.component.html
+Modul Toolbar sudah dimasukkan pada tahap pertama. Selanjutnya adalah memasukkan komponen MD kedalam file app.component.html. Hapus semua yang ada pada file tersebut dan ganti dengan komponen toolbar dibawah ini:
+
+<mat-toolbar color="primary">
+
+  Aplikasi Buku Alamat
+
+</mat-toolbar>
 
 

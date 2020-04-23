@@ -180,6 +180,98 @@ Pada tahap ini kita akan menampilkan data yang tersedia pada API pada daftar ala
 
 Pertama, update file api.service.ts sehingga menjadi seperti kode berikut:
 ![image](https://user-images.githubusercontent.com/62321290/80111547-35b1ca00-85aa-11ea-8110-f0b43a486fcd.png)
+kedua, Update file app.component.ts.
+![image](https://user-images.githubusercontent.com/62321290/80113127-187dfb00-85ac-11ea-91c5-be0377f6fe78.png)
+Jalankan aplikasi Angular dan periksa apakah data alamat yang disediakan oleh API Codeigniter sudah tesedia dengan memeriksa Network pada Browser.
+![image](https://user-images.githubusercontent.com/62321290/80113285-4f541100-85ac-11ea-8b12-ca5c73aaf3f8.png)
+
+Gambar di atas adalah respon data yang dihasilkan oleh fungsi getData(). Selanjutnya, kita akan tampilkan hasil tersebut pada User Interface daftar alamat yang sudah dibuat sebelumnya.
+
+Ketiga, update file app.component.html sehingga seperti pada kode berikut:
+![image](https://user-images.githubusercontent.com/62321290/80113392-74488400-85ac-11ea-86f2-21dc036ef3d5.png)
+Kode *ngFor="let item of dataAlamat" yang ada pada tag list-item akan melakukan perulangan sepanjang data dataAlamat yang merupakan hasil dari pembacaan data pada server. Coba lakukan penambahan data pada server, maka secara otomatis data akan tampil pada list yang sudah dibuat.
+![image](https://user-images.githubusercontent.com/62321290/80113508-9b9f5100-85ac-11ea-8d52-e37900136f15.png)
+pada pengerjaan saya saat membuat data tersebut sudah memberikan tampilan ikon orang login pada server tetapi setelah saya ulang" dan saya cari erornya tetap belum menemukan hasil 
+![image](https://user-images.githubusercontent.com/62321290/80113872-0cdf0400-85ad-11ea-8137-d3bd6cc16808.png)
+dan pada app.component.html
+![image](https://user-images.githubusercontent.com/62321290/80114184-72cb8b80-85ad-11ea-9ea3-b04e50ef28c4.png)
+dan setelah dilihat pada console teryata eror pada bagian avatar.png 
+![image](https://user-images.githubusercontent.com/62321290/80114270-94c50e00-85ad-11ea-9670-efd8ee9bbaf6.png)
+setelah saya ulangi berkali-kali belum juga menemukan hasil tanya pada teman masih belum yaa mungkin ini pr saya kedepanya supaya lebih teliti lagi.
+kemudian lanjut
+12. Menambahkan Data Baru
+Sekarang kita akan memanfaatkan desain UI dialog tambah data baru untuk menyimpan data ke database. Ikuti langkah berikut:
+
+Pertama, buka kembali file api.service.ts dan sesuaikan kode sehingga menjadi seperti dibawah ini:
+![image](https://user-images.githubusercontent.com/62321290/80114644-ff764980-85ad-11ea-99c3-1fe7fe618e37.png)
+Fungsi simpan(data) akan mengirimkan data ke server dengan metode POST. Data tersebut akan diterima oleh aplikasi API Codeigniter melalui fungsi data_post() pada Class Api.php.
+
+Kedua, buka file tambah-alamat.component.ts. Sesuaikan kode terhadap penambahan kode berikut:
+![image](https://user-images.githubusercontent.com/62321290/80114763-246abc80-85ae-11ea-81be-1c48c7ad01e5.png)
+ApiService digunakan untuk mengakses service yang menghubungkan aplikasi Angular dengan API Codeigniter yang terapat pada server. MatDialogRef digunakan untuk menutup dialog setelah data berhasil disimpan oleh fungsi simpan(data).
+
+Parameter data pada fungsi simpan() diperoleh dari trigger tombol yang terdapat pada tambah-alamat.component.html. Parameter data tersebut merupakan objek yang berisi data-data formulir yang diisi oleh pengguna.
+
+Ketiga, buka file tambah-alamat.component.html dan sesuaikan sehigga kode menjadi seperti berikut ini:
+![image](https://user-images.githubusercontent.com/62321290/80114880-47956c00-85ae-11ea-8aa1-2643b8f60a5f.png)
+Pada contoh ini, kita menggunakan [(ngModel)] untuk mengambil data input. Ada cara lain yakni menggunakan FormBuilder tapi hal itu akan kita gunakan untuk mengelola data dalam bentuk file (akan dibahas dalam cookbook lainnya).
+
+Trigger penyimpanan diletakkan pada tombol pada saat di klik yakni dengan menjalankan fungsi simpan(data).
+
+Keempat, tambahkan modul Form pada app.module.ts. Buka file tersebut dan sesuaikan kode dengan tambahan berikut:
+![image](https://user-images.githubusercontent.com/62321290/80114965-6267e080-85ae-11ea-9f8a-fad125abaf75.png)
+Membuat List Daftar Alamat Otomatis Diperbarui
+
+Setelah dialog penambahan data ditampilkan dan pengguna sudah mengisi data lalu menyimpannya, dialog akan ditutup otomatis oleh perintah this.dialogRef.close(true); yang ada pada langkah ke-2. Tapi setelah dialog tertutup data baru tersebut belum masuk ke daftar alamat. Untuk membuat data secara otomatis diperbarui ketika terdapat pembaruan data, buka file app.component.ts dan sesuaikan kode menjadi seperti dibawah ini:
+![image](https://user-images.githubusercontent.com/62321290/80115147-96430600-85ae-11ea-97b7-a978dfbf6a77.png)
+13. Menampilkan Data
+Pertama, sesuaiakan trigger pada tombol yang membuka dialog detail data pada file app.component.html.
+![image](https://user-images.githubusercontent.com/62321290/80115331-d1ddd000-85ae-11ea-987a-a7b4dcdf76b7.png)
+Membuka detail alamat dieksekusi oleh perintah (click)="detailAlamat(item)". Parameter item merupakan object yang didalamnya terdapat data-data alamat (nama, email, hp, dll).
+
+Kedua, buka file app.component.ts dan sesuaikan kode dengan kode berikut:
+![image](https://user-images.githubusercontent.com/62321290/80115470-f89c0680-85ae-11ea-8a0f-bf13a2fccac8.png)
+Atribut data:item pada object dialogRef akan mengirimkan data item ke komponen dialog detail data.
+
+Ketiga, buka file detail-alamat.component.ts dan sesuaikan kode menjadi seperti berikut:
+![image](https://user-images.githubusercontent.com/62321290/80115470-f89c0680-85ae-11ea-8a0f-bf13a2fccac8.png)
+Object data : any merupakan variabel yang dapat dibaca pada komponen HTML.
+
+Keempat, buka file detail-alamat.component.html dan sesuaikan kode menjadi seperti berikut ini:
+![image](https://user-images.githubusercontent.com/62321290/80115616-2a14d200-85af-11ea-8b3f-698ac9843f41.png)
+{{data.nama}} akan menampilkan variabel nama yang diperoleh dari list data. Nama atribut pada objek data merupakan nama atribut yang ada pada database.
+14. Memperbarui Data
+Untuk memperbarui data, kita akan menggunakan desain UI yang sama dengan fungsi penambahan data. Kita akan melakukan modifikasi pada file tambah-alamat.component.ts sehingga dapat berfungsi juga untuk melakukan pembaruan data. Lakukan langkah berikut:
+
+Pertama, buka file app.component.html dan pastikan tombol Edit Data sudah memuat perintah untuk membuka dialog, dilengkapi dengan parameter item (editAlamat(item)).
+![image](https://user-images.githubusercontent.com/62321290/80115773-5d576100-85af-11ea-9f6b-5a1e8a11a416.png)
+Kedua, sesuaikan kode pada app.component.ts sehingga fungsi untuk menampilkan dialog formulir menjadi seperti berikut:
+![image](https://user-images.githubusercontent.com/62321290/80115893-7e1fb680-85af-11ea-91ca-3b3b7dd92c87.png)
+Parameter data akan dikirimkan ke dialog sebagai data masukan yang ditampilkan pada formulir. Proses ini mirip dengan prosedur untuk menampilkan detail data yang sudah dibahas pada bagian sebelum ini.
+
+Ketiga, sesuaikan file tambah-alamat.component.ts menjadi seperti di bawah ini:
+![image](https://user-images.githubusercontent.com/62321290/80115998-a0b1cf80-85af-11ea-9ba5-910e47a57fd6.png)
+Variabel data akan diisi oleh data detail alamat jika nilai variabel itemData bernilai null. Kita juga perlu melakukan modifikasi juga terhadap file app.component.ts untuk fungsi buatAlamat() agar fungsi simpan(data) memiliki dua fungsi yakni menambahkan data baru atau memperbarui data yang sudah ada. Sesuaikan kode pada app.component.ts menjadi seperti berikut ini:![image](https://user-images.githubusercontent.com/62321290/80116082-b9ba8080-85af-11ea-8da8-575c56d974d3.png)
+Kondisional if(data.id == undefined) pada fungsi simpan(data) adalah untuk membedakan fungsu tambah baru atau pembaruan data. Jika variabel data tidak memiliki atribut id maka berarti formulir tersebut adalah formulir baru. Oleh sebab itu perintah yang diberikan adalah perintah penambahan data baru.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

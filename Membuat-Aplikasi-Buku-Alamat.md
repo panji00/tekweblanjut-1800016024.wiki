@@ -253,6 +253,25 @@ Ketiga, sesuaikan file tambah-alamat.component.ts menjadi seperti di bawah ini:
 ![image](https://user-images.githubusercontent.com/62321290/80115998-a0b1cf80-85af-11ea-9ba5-910e47a57fd6.png)
 Variabel data akan diisi oleh data detail alamat jika nilai variabel itemData bernilai null. Kita juga perlu melakukan modifikasi juga terhadap file app.component.ts untuk fungsi buatAlamat() agar fungsi simpan(data) memiliki dua fungsi yakni menambahkan data baru atau memperbarui data yang sudah ada. Sesuaikan kode pada app.component.ts menjadi seperti berikut ini:![image](https://user-images.githubusercontent.com/62321290/80116082-b9ba8080-85af-11ea-8da8-575c56d974d3.png)
 Kondisional if(data.id == undefined) pada fungsi simpan(data) adalah untuk membedakan fungsu tambah baru atau pembaruan data. Jika variabel data tidak memiliki atribut id maka berarti formulir tersebut adalah formulir baru. Oleh sebab itu perintah yang diberikan adalah perintah penambahan data baru.
+15. Menghapus Data
+Untuk menambahka fungsi penghapusan data, kita perlu untuk melakukan modifikasi pada app.component.ts. Sesuaikan kode sehigga menjadi seperti berikut:
+![image](https://user-images.githubusercontent.com/62321290/80116364-11f18280-85b0-11ea-85a3-0046405bdf90.png)
+Pastikan perintah hapus pada tombol sudah dilengkapi dengan paramter id data.
+![image](https://user-images.githubusercontent.com/62321290/80116422-27ff4300-85b0-11ea-84bd-7ff8b5e4de89.png)
+16. Mendistribusikan Aplikasi ke Website
+Semua fungsi CRUD pada aplikasi Angular sudah tersedia. Tahap terakhir adalah mendistribusikan aplikasi Angular agar dapat dijalankan pada browser. Jalankan perintah berikut ini:
+
+ng build --base-href ./
+
+Perintah tersebut akan menciptakan folder dist pada proyek Angular.
+![image](https://user-images.githubusercontent.com/62321290/80116631-6563d080-85b0-11ea-80cf-5cfbb47cf11f.png)
+File-file di atas merupakan file hasil deployment Angular yang dapat dijalankan di berbagai lingkungan misalnya web, ekstensi Chrome, aplikasi desktop, maupun aplikasi mobile. Pindahkan isi folder tersebut pada folder htdocs pada Xampp. Pastikan nama folder pada htdocs adalah buku-alamat. Akses melalui browser dengan alamat localhost/buku-alamat. Itulah aplikasi Angular pertama Anda yang berhasil didistribusikan dalam web.
+![image](https://user-images.githubusercontent.com/62321290/80116705-7e6c8180-85b0-11ea-9eaf-210a43bf8e79.png)
+File yang berada dalam folder dist tersebut dapat juga Anda taruh pada hosting web sehingga dapat diakses melalui internet.
+
+
+
+
 
 
 

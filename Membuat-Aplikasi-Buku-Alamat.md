@@ -125,6 +125,80 @@ Tambahkan komponen DetailAlamatComponent pada EntryComponents dalam file app.mod
 ![image](https://user-images.githubusercontent.com/62321290/80107179-f6cd4580-85a4-11ea-9cba-c4e6c2831626.png)
 Kemudian panggil fungsi detailAlamat() melalui tombol DETAIL pada list menu.
 ![image](https://user-images.githubusercontent.com/62321290/80107324-1f553f80-85a5-11ea-82f5-7a1e021431b4.png)
+Membuat Dialog Konfirmasi Hapus Data
+![image](https://user-images.githubusercontent.com/62321290/80108238-47916e00-85a6-11ea-8cfd-2df7f29bac17.png)
+Konfirmasi diperlukan ketika pengguna akan menghapus data. Hal ini dilakukan untuk memastikan bahwa pengguna benar-benar akan menghapus data, bukan disebabkan karena ketidaksengajaan menekan tombol hapus data. Pada kasus ini kita akan membuat konfirmasi menggunaka MatDialog. Ikuti langkah berikut ini.
+
+Pertama, membuat komponen dialog-konfirmasi menggunakan perintah berikut ini. Perintah ini adalah shortcut untuk membuat komponen baru pada Angular.
+ng g c dialog-konfirmasi
+Kedua, Menambahkan DialogKonfirmasiComponent pada atribut entryComponents pada file app.module.ts.Import komponen DialogKonfirmasiComponent pada app.component.ts dan tambahkan fungsi untuk menampilkan dialog.
+![image](https://user-images.githubusercontent.com/62321290/80108434-7e678400-85a6-11ea-9174-30d3f48d151d.png)
+Ketiga, tambahkan kode HTML pada file dialog-konfirmasi/dialog-konfirmasi.html.
+![image](https://user-images.githubusercontent.com/62321290/80108553-9fc87000-85a6-11ea-8c3f-9a6ac9fc97cd.png)
+Keempat, menambahkan fungsi konfirmasi() pada dialog-konfirmasi/dialog-konfirmasi.ts untuk memberikan nilai true saat pengguna menekan tombol Ya, Hapus!.
+![image](https://user-images.githubusercontent.com/62321290/80108672-bc64a800-85a6-11ea-8b41-b203b4349173.png)
+Kondisional if(result == 'true') pada tahap 4 adalah untuk mengeksekusi jika pengguna menyetujui konfirmasi penghapusan. Jika variabel result bernilai true maka hal itu berarti pengguna menyetujui penghapusan data. Buka console (Ctrl+Shift+i) pada browser untuk memastikan bahwa semua berjalan benar. Jika terdapat output Menghapus data saat tombol YA, Hapus! maka semua benar-benar sudah benar.
+8. Membuat Dialog Edit Data
+Langkah teknis untuk melakukan hal tersebut akan kita bahas secara spesifik pada bagian edit data. Oleh sebab itu, menu EDIT pada list alamat akan kita kerjakan pada tahap selanjutnya.
+9. Komunikasi Angular dengan Server
+Angular merupakan framework yang berorientasi pada perangkat klien seperti browser. Aplikasi angular dapat berjalan tanpa server, meskipun dapat juga berjalan pada server. Namun jika aplikasi yang kita buat memerlukan kemampuan untuk penyimpanan data secara online maka data-data tersebut harus tersedia pada server.
+10. Membuat API menggunakan Codeigniter
+Instalasi Codeigniter
+ Unduh file dari repositori github https://github.com/faridsurya/restapi_codeigniter3. Ekstraksi file aplikasi dan pindahkan pada folder htdocs pada XAMPP. Ubah nama folder menjadi rest-api.
+![image](https://user-images.githubusercontent.com/62321290/80109226-72c88d00-85a7-11ea-9d4b-ae33e90bd42a.png)
+Ekstraksi file aplikasi dan pindahkan pada folder htdocs pada XAMPP. Ubah nama folder menjadi rest-api.
+![image](https://user-images.githubusercontent.com/62321290/80109337-91c71f00-85a7-11ea-8510-34fbaad1d45e.png)
+Pastikan isi folder rest-api adalah seperti berikut ini:
+![image](https://user-images.githubusercontent.com/62321290/80109600-dd79c880-85a7-11ea-8b4b-fc904291161d.png)
+Mengatur Koneksi HTTP Angular
+Sekarang kita tinggalkan dulu aplikasi API Codeigniter. Kita akan membuat pengaturan pada aplikasi Angular agar terhubung dengan API Codeigniter. Ikuti langkah berikut untuk melakukan pengaturan koneksi HTTP pada angular.
+
+Pertama, kita perlu untuk memasang modul HTTP pada app.module.ts seperti tampak pada kode berikut:
+![image](https://user-images.githubusercontent.com/62321290/80109736-0bf7a380-85a8-11ea-9736-3423421327ac.png)
+Berikutnya adalah membuat api.service.ts dengan menjalankan perintah berikut ini melalui terminal.
+![28](https://user-images.githubusercontent.com/62321290/80109863-3e090580-85a8-11ea-8ecf-57c302463753.PNG)
+Perintah ng g service api akan menciptakan dua file yaitu api.service.spec.ts dan api.service.ts. Tuliskan kode berikut ini pada file api.service.ts.
+![image](https://user-images.githubusercontent.com/62321290/80109992-63960f00-85a8-11ea-87ec-92a2a693bfd0.png)
+Selanjutnya adalah membuat fungsi pada api.service.ts. Perhatikan kode berikut:
+![image](https://user-images.githubusercontent.com/62321290/80110183-993af800-85a8-11ea-85ad-1f6c97410da1.png)
+Setelah itu, memanggil data pada server melalui komponen app.component.ts. Tambahkan kode berikut ini pada file app.component.ts.
+![image](https://user-images.githubusercontent.com/62321290/80110626-136b7c80-85a9-11ea-8eb4-21565a2e9332.png)
+Terdapat tiga bagian kode yang harus ditambahkan pada file app.component.ts. Kode this.getData() akan dieksekusi ketika halaman tersebut ditampilkan. Kode this.getData() akan mengeksekusi fungsi getData(). Fungsi tersebut memanggil this.api yang sudah dibuat pada tahap 4. Service yang dipanggil pada fungsi tersebut adalah fungsi status() yang memanggil data dari server http://localhost/rest-api/index.php/api/status.
+11. Menampilkan Data Server
+Menyediakan Data pada API
+Kita kembali pada aplikasi API Codeigniter. Skenario pada penyediaan data ini adalah sebagai berikut:
+Pertama, Membuat Mysql database. Untuk melakukan hal ini, buatlah data dummy pada Mysql database. Buka aplikasi Phpmyadmin melalui browser dengan alamat localhost/phpmyadmin. Buatlah database baru dengan nama buku_alamat
+![image](https://user-images.githubusercontent.com/62321290/80111142-b58b6480-85a9-11ea-8868-85552396f066.png)
+Setelah itu, kita perlu menyediakan Data pada API Codeigniter agar API yang kita buat dapat membaca data yang tersimpan dalam Mysql database maka perlu dilakukan pengaturan koneksi database pada Codeigniter. Buka file pada application/config/database.php dan isikan buku_alamat pada atribut database sesuai dengan nama database yang sudah kita buat pada langkah pertama.
+![image](https://user-images.githubusercontent.com/62321290/80111303-eb304d80-85a9-11ea-9fb9-c6893059f984.png)
+Berikutnya buka file application/controllers/Api.php yang ada pada aplikasi API Codeigniter.
+![image](https://user-images.githubusercontent.com/62321290/80111400-0d29d000-85aa-11ea-83d4-f264ee95ffa0.png)
+Kode diatas merupakan contoh API yang siap kita gunakan. Nama fungsi setelah tanda underscore (_) adalah metode transmisi data via HTTP. Misalnya data_get() maka itu berarti fungsi tersebut dapat diakses melalui url http://localhost/rest-api/index.php/api/data dengan metode GET. Segmen api merupakan nama file pada controller (Api.php) dan segmen data adalah nama fungsi pada class Api. Pola yang sama berlaku untuk metode HTTP POST, PUT, dan DELETE.
+Menampilkan Data pada Aplikasi Angular
+
+Pada tahap ini kita akan menampilkan data yang tersedia pada API pada daftar alamat yang sudah kita buat sebelumnya di aplikasi Angular. Ikuti langkah berikut:
+
+Pertama, update file api.service.ts sehingga menjadi seperti kode berikut:
+![image](https://user-images.githubusercontent.com/62321290/80111547-35b1ca00-85aa-11ea-8110-f0b43a486fcd.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

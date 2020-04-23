@@ -82,6 +82,34 @@ Pada app.module.ts
 Pada app.component.html
 ![15](https://user-images.githubusercontent.com/62321290/79883985-c491db80-841e-11ea-9ac3-7ed39389a757.PNG)
 
+6. Dialog Penambahan Alamat
+Aplikasi ini menggunakan MatDialog untuk menambahkan data baru. Tampilan dialog yang akan kita buat adalah seperti pada gambar berikut:
+![16](https://user-images.githubusercontent.com/62321290/80105629-0d729d00-85a3-11ea-93dd-0630f799d0e2.png)
+Untuk menambahkan dialog ikuti langkah berikut:
+Tambahkan modul MatDialog, MatFormField, dan MatInput pada app.module.ts
+![17](https://user-images.githubusercontent.com/62321290/80105752-31ce7980-85a3-11ea-99c6-165dea57d54d.PNG)
+
+Membuat Component baru untuk membuat desain dialog. Melalui terminal,tuliskan perintah berikut.
+
+ ng generate component tambah-alamat
+
+Pastikan terminal sudah mengarah pada project Angular. Perintah diatas akan membuat beberapa file secara otomatis lalu kemudian Pada saat komponen baru dibuat, secara otomatis sistem Angular juga menambahkan kode baru pada app.module.ts. Kode baru tersebut adalah:
+![18](https://user-images.githubusercontent.com/62321290/80105928-66423580-85a3-11ea-8321-d2528061f5b1.PNG)
+Karena komponen baru tersebut akan ditampilkan sebagai Dialog maka kita perlu menambahkan komponen tersebut pada atribut EntryComponents yang ada pada app.module.ts.
+
+ @NgModule({
+
+ entryComponents:[
+    TambahAlamatComponent
+  ]
+
+  })
+Membuat desain HTML untuk menambahkan alamat baru. Pada file tambah-alamat/tambah-alamat.component.html buatlah kode HTML berikut:
+![image](https://user-images.githubusercontent.com/62321290/80106179-b8835680-85a3-11ea-8cc8-d39b80bab421.png)
+
+
+
+
 
 
 

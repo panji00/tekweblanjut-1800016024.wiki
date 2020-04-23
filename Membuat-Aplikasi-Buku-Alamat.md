@@ -108,6 +108,31 @@ Membuat desain HTML untuk menambahkan alamat baru. Pada file tambah-alamat/tamba
 ![image](https://user-images.githubusercontent.com/62321290/80106179-b8835680-85a3-11ea-8cc8-d39b80bab421.png)
 Menambahkan perintah untuk menampilkan dialog dengan cara menambahkan kode pada file app.component.ts.
 ![image](https://user-images.githubusercontent.com/62321290/80106382-fc765b80-85a3-11ea-8032-92cf3a0ca7c6.png)
+Perintah diatas memanggil halaman TambahAlamatComponent yang ditampilkan dalam dialog.
+Menambahkan trigger pada tombol TAMBAH ALAMAT yang ada pada Toolbar. Tombol tersebut digunakan untuk memanggil fungsi buatAlamat() yang sudah dibuat pada proses sebelum ini. Tambahkan perintah (click)="tambahAlamat()" pada file app.component.html.
+![image](https://user-images.githubusercontent.com/62321290/80106613-48c19b80-85a4-11ea-8246-c7ef94f2fed1.png)
+
+Perintah (click)="tambahAlamat() adalah trigger untuk memanggil fungsi tambahAlamat() pada saat tombol TAMBAH ALAMAT ditekan.
+7. Dialog Detail Alamat
+![image](https://user-images.githubusercontent.com/62321290/80106866-9a6a2600-85a4-11ea-9663-2db8a4671235.png)
+Dialog detail alamat digunakan untuk menampilkan data alamat secara detail. Proses untuk membuat dialog detail alamat ini sama seperti saat membuat dialog tambah alamat. Perbedaannya hanyalah pada kode HTML pada dialog yang dibuat. Ikuti langkah berikut:
+
+Buatlah komponen baru dengan menuliskan perintah berikut ini pada terminal.
+ng generate component detail-alamat
+Tambahkan kode HTML berikut ini pada detail-alamat.component.html:
+![image](https://user-images.githubusercontent.com/62321290/80107036-d3a29600-85a4-11ea-8554-f80712533b8e.png)
+Tambahkan komponen DetailAlamatComponent pada EntryComponents dalam file app.module.ts. (Lihat langkah serupa pada bagian sebelum ini). Tambahkan juga komponen DetailAlamatComponent pada app.component.ts dan buat juga fungsi untuk membuka dialog.
+![image](https://user-images.githubusercontent.com/62321290/80107179-f6cd4580-85a4-11ea-9cba-c4e6c2831626.png)
+Kemudian panggil fungsi detailAlamat() melalui tombol DETAIL pada list menu.
+![image](https://user-images.githubusercontent.com/62321290/80107324-1f553f80-85a5-11ea-82f5-7a1e021431b4.png)
+
+
+
+
+
+
+
+
 
 
 

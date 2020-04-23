@@ -78,6 +78,7 @@ List menu merupakan komponen Material Desain untuk menampilkan daftar menu dalam
 Tambahkan kode pada bagian berikut ini:
 Pada app.module.ts
 ![14](https://user-images.githubusercontent.com/62321290/79883862-9ca27800-841e-11ea-9752-128bceed0f29.PNG)
+
 Pada app.component.html
 ![15](https://user-images.githubusercontent.com/62321290/79883985-c491db80-841e-11ea-9ac3-7ed39389a757.PNG)
 
